@@ -3,7 +3,7 @@ layout: distill
 title: American Psycho Business Card Generator
 description: Web app to generate business cards in the style of American Psycho
 img: assets/img/projects/card.svg
-importance: 4
+importance: 3
 category: fun
 arxiv: https://americpsychcard.github.io
 ---

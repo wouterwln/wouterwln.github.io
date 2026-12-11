@@ -3,7 +3,7 @@ layout: distill
 title: Learning Real-Life Football Tactics
 description: Using Active Inference to learn optimal football strategies
 img: assets/img/projects/football.gif
-importance: 1
+importance: 5
 category: work
 ---
 

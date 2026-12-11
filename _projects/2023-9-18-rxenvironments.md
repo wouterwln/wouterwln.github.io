@@ -3,7 +3,7 @@ layout: distill
 title: RxEnvironments.jl
 description: A Julia package for designing Active Inference environments
 img: assets/img/projects/rxenvs.png
-importance: 2
+importance: 4
 category: work
 github: https://github.com/reactivebayes/rxenvironments.jl
 related_publications: true

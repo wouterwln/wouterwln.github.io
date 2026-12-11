@@ -2,8 +2,8 @@
 layout: distill
 title: GraphPPL.jl
 description: The probabilistic programming language powering RxInfer.jl
-img: assets/img/projects/rxinfer.svg
-importance: 1
+img: assets/img/projects/graphppl.svg
+importance: 2
 category: work
 related_publications: true
 github: https://github.com/reactivebayes/GraphPPL.jl
