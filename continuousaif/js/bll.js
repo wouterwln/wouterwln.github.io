@@ -139,4 +139,5 @@ export function initBLL(root) {
   root.querySelector(".bll-reset").addEventListener("click", () => { data = []; fit(); draw(); });
   fit(); draw();
   new ResizeObserver(() => draw()).observe(root);
+  window.addEventListener("caif:theme", () => draw());
 }

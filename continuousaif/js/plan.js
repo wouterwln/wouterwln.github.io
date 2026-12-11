@@ -370,5 +370,6 @@ export function initPlan(root, plans, H) {
   });
   cB.addEventListener("mouseleave", () => { S.hover = null; if (S.f >= 1) render(); });
   new ResizeObserver(() => { if (S.f >= 1) render(); }).observe(root);
+  window.addEventListener("caif:theme", () => { if (S.f >= 1) render(); });
   S.f = 1; render();
 }

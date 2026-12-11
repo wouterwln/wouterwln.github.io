@@ -178,6 +178,7 @@ export function initBehavior(root, B) {
   }));
   draw(true);
   new ResizeObserver(() => draw(true)).observe(root);
+  window.addEventListener("caif:theme", () => draw(true));
   // start when scrolled into view
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { play(); ob.disconnect(); } }, { threshold: 0.3 }).observe(root);
 }

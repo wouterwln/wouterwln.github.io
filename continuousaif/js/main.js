@@ -4,22 +4,24 @@ import { initHeatmap } from "./heatmap.js";
 import { initPlan } from "./plan.js";
 import { initBehavior } from "./behavior.js";
 
-function renderMath() {
-  if (!window.renderMathInElement) return setTimeout(renderMath, 50);
-  window.renderMathInElement(document.body, {
-    delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
-    trust: (ctx) => ctx.command === "\\htmlClass",
-    strict: false,
-  });
-}
+// Math is typeset by the site's MathJax. The canvases read their colours from CSS variables
+// that follow the site theme, so tell the widgets to redraw when the theme toggle changes it.
+new MutationObserver(() => window.dispatchEvent(new Event("caif:theme"))).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["data-theme"],
+});
 
-window.addEventListener("DOMContentLoaded", async () => {
-  renderMath();
+const data = (name) => loadJSON(new URL(`../data/${name}.json`, import.meta.url).href);
+
+async function start() {
   initBLL(document.getElementById("bll-widget"));
   const [B, H, explore, exploit, reach] = await Promise.all([
-    loadJSON("data/behavior.json"), loadJSON("data/heatmap_pend.json"), loadJSON("data/plan_explore.json"), loadJSON("data/plan_exploit.json"), loadJSON("data/plan_reach.json"),
+    data("behavior"), data("heatmap_pend"), data("plan_explore"), data("plan_exploit"), data("plan_reach"),
   ]);
   initBehavior(document.getElementById("bh-widget"), B);
   initHeatmap(document.getElementById("hm-widget"), H);
   initPlan(document.getElementById("pl-widget"), { explore, exploit, reach }, H);
-});
+}
+
+if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", start);
+else start();

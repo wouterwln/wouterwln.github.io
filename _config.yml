@@ -328,7 +328,7 @@ terser:
 
 jekyll-archives:
   posts:
-    enabled: [] # disabled since we removed the blog
+    enabled: [year, tags, categories]
     permalinks:
       year: "/blog/:year/"
       tags: "/blog/:type/:name/"
@@ -336,8 +336,8 @@ jekyll-archives:
   books:
     enabled: [] # disabled since we removed the books collection
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: ["active-inference"] # these tags will be displayed on the front page of your blog
+display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

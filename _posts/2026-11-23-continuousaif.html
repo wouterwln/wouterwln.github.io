@@ -1,37 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expected free energy, planned by gradient descent</title>
-<meta name="description" content="An interactive explainer of an active inference agent that plans by gradient descent on the expected free energy with a Bayesian last-layer world model.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="style.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-V54TTLHSH0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  gtag("js", new Date());
-  gtag("config", "G-V54TTLHSH0");
-</script>
-</head>
-<body>
-<nav class="top"><a href="/">Wouter Nuijten</a></nav>
+---
+layout: post
+title: Expected free energy, planned by gradient descent
+description: An interactive explainer of an active inference agent that plans by gradient descent on the expected free energy, with a Bayesian last-layer world model.
+date: 2026-11-23
+permalink: /continuousaif/
+tags: [active-inference]
+related_posts: false
+render_with_liquid: false
+---
 
-<header class="col">
-  <p class="kicker">Interactive explainer</p>
-  <h1>Expected free energy, planned by gradient descent</h1>
+<link rel="stylesheet" href="/continuousaif/style.css">
+
+<div class="caif">
+<div class="caif-intro">
   <p class="lede">Put an agent in front of a pendulum it has never seen. It does not know the physics, it does not know what its sensors report, and the only signal it gets is a preference for observations in which the pendulum is upright. Hanging at the bottom, every action looks equally bad. To get anywhere, the agent has to try actions that do not pay off yet, learn a model from what happens, and find out where in that model the goal lies.</p>
-  <p class="lede">This page describes an agent that does this by planning with the expected free energy, the objective of active inference. The objective puts the task and the value of learning something new into one quantity. There is no separate exploration weight: the scale of the preference over outcomes does that job, and one scale works on every problem here. The agent's world model is a generic neural network with a Bayesian last layer, which makes the value of new information cheap to compute, and the agent minimises the objective by gradient descent through rollouts it imagines with its model. All figures are recorded from this agent.</p>
-  <p class="byline">Wouter W. L. Nuijten</p>
-</header>
+  <p class="lede">This post describes an agent that does this by planning with the expected free energy, the objective of active inference. The objective puts the task and the value of learning something new into one quantity. There is no separate exploration weight: the scale of the preference over outcomes does that job, and one scale works on every problem here. The agent's world model is a generic neural network with a Bayesian last layer, which makes the value of new information cheap to compute, and the agent minimises the objective by gradient descent through rollouts it imagines with its model. All figures are recorded from this agent.</p>
+</div>
 
-<section class="col" id="behavior">
+<section id="behavior">
   <h2>The agent on three control problems</h2>
   <p>We ran the agent on three classic control problems: swinging a pendulum upright, driving an underpowered car up a hill, and swinging up a pole on a cart. On all three the motor is too weak to go straight to the goal, so the agent has to build up energy first by swinging or rocking. It starts every run with randomly initialised networks and no data. The only task information it gets is a preference that is flat everywhere except near the goal (pendulum and pole upright, car at the flag), so until the agent has seen the goal once, the preference gives no hint of which way to go. All settings are the same on the three problems except the episode length.</p>
   <p>Each row shows episodes 1, 5 and 10 of one run, drawn from the true states of the system. In episode 1 the model is untrained and the behaviour looks random. By episode 10 the agent swings the pendulum and the pole up and holds them there, and it drives the car to the flag. The toggle switches to the same agent with the information-gain terms removed from its objective, so that only the preference is left. That agent stops moving on the pendulum and the car after a few episodes, because nothing in what is left of its objective tells it where the goal is. On the cart-pole it still learns, because the light pole swings through upright even under random actions.</p>
@@ -53,7 +39,7 @@
   </figure>
 </section>
 
-<section class="col" id="model">
+<section id="model">
   <h2>A generic model of the world</h2>
   <p>Everything the agent knows about its environment comes in through observations $y_t$, and everything it does goes out through actions $u_t$. Between the two, the agent keeps a model. We give it the most general kind of model that still has some structure: a state-space model. A hidden state $x_t$ summarises whatever about the system matters for the future. It changes when the agent acts, and it produces the observations the agent sees:</p>
   <div class="eq">$$
@@ -70,7 +56,7 @@
   <p>They have one problem for our purpose. A network trained to a single set of weights gives one prediction with no error bar, and away from the data it was trained on it is often confidently wrong. An agent that has to decide what to explore needs to know where its model is unsure. The next section shows how we add it.</p>
 </section>
 
-<section class="col" id="bll">
+<section id="bll">
   <h2>Uncertainty from a Bayesian last layer</h2>
   <p>A fully Bayesian neural network would keep a belief over all of its weights, but that is expensive, and the agent has to evaluate its model many thousands of times per action. We make only the last layer Bayesian. A network computes features $\phi(x_{t-1}, u_t)$, and the dynamics are linear in those features with uncertain weights: $f_\theta(x_{t-1}, u_t) = W_x^\top \phi(x_{t-1}, u_t)$. The observation model is built the same way, $g_\theta(x_t) = W_y^\top \psi(x_t)$, and the uncertain parameters are the last-layer weights $\theta = (W_x, W_y)$.</p>
   <p>The payoff is that the weights can be integrated out exactly. With a Gaussian belief over $W_x$ (mean $M_x$, row covariance $S_x$), the prediction of the next state, averaged over everything the agent does not know about the weights, is again Gaussian:</p>
@@ -84,8 +70,8 @@
   <p>From here it is a short step to the quantity the agent will use to explore: the information gain. It measures how much the agent expects to learn about the weights by seeing the next state. In general it is the spread of the prediction minus the spread that the noise alone would cause. With a Bayesian last layer it has a closed form, one quadratic form per prediction:</p>
   <div class="eq">$$
   \begin{aligned}
-  \htmlClass{t-dyn}{\mathrm{I}(x_t; \theta \mid x_{t-1}, u_t)} &\htmlClass{t-dyn}{{}= \tfrac{d_x}{2} \log\big(1 + \phi^\top S_x \phi\big)}, \\
-  \htmlClass{t-obs}{\mathrm{I}(y_t; \theta \mid x_t)} &\htmlClass{t-obs}{{}= \tfrac{1}{2} \textstyle\sum_j \log\big(1 + \psi^\top S_y \psi / \sigma_{y,j}^2\big)}.
+  \class{t-dyn}{\mathrm{I}(x_t; \theta \mid x_{t-1}, u_t)} &\class{t-dyn}{{}= \tfrac{d_x}{2} \log\big(1 + \phi^\top S_x \phi\big)}, \\
+  \class{t-obs}{\mathrm{I}(y_t; \theta \mid x_t)} &\class{t-obs}{{}= \tfrac{1}{2} \textstyle\sum_j \log\big(1 + \psi^\top S_y \psi / \sigma_{y,j}^2\big)}.
   \end{aligned}
   $$</div>
   <p>The first is the information gain about the dynamics, the second about the observation model. The toy below shows the idea in one dimension. Click the first button a few times: each click observes the hidden function where the information gain is largest, which is also where the predictive band is widest, and the band closes there.</p>
@@ -103,7 +89,7 @@
   </figure>
 </section>
 
-<section class="col" id="objective">
+<section id="objective">
   <h2>What the agent wants, and how it decides</h2>
   <p>So far the agent has a model and knows where it is uncertain. It still needs a task. In active inference the task is a preference over observations, written as a prior $\hat p(y_t) \propto \exp r(y_t)$. For the pendulum, $r$ is high when the observation says the pendulum is upright and flat everywhere else. There is never a preference on the latent state, because the agent learns those coordinates itself and they have no fixed meaning.</p>
   <p>Active inference treats planning as inference: the agent looks for a belief $q$ about the future (observations, states, actions and parameters) that fits both its model and its preferences. It finds that belief by minimising</p>
@@ -126,16 +112,16 @@
   </details>
   <p>In this family the action entropy cancels, and $F_{\text{EFE}}$ becomes a sum of expected costs per step. The two entropy terms that remain are exactly the information gains from the previous section:</p>
   <div class="eq">$$
-  \ell_t = \htmlClass{t-pref}{-\log \hat p(y_t)}
-  \;\htmlClass{t-dyn}{-\; \mathrm{I}(x_t; \theta \mid x_{t-1}, u_t)}
-  \;\htmlClass{t-obs}{-\; \mathrm{I}(y_t; \theta \mid x_t)}
+  \ell_t = \class{t-pref}{-\log \hat p(y_t)}
+  \;\class{t-dyn}{-\; \mathrm{I}(x_t; \theta \mid x_{t-1}, u_t)}
+  \;\class{t-obs}{-\; \mathrm{I}(y_t; \theta \mid x_t)}
   \;+\; \text{const}.
   $$</div>
   <p class="legend"><span class="sw pref"></span>preference <span class="sw dyn"></span>information gain about the dynamics <span class="sw obs"></span>information gain about the observation model</p>
   <p>The cost of a step is low when the predicted observation is preferred, and lower still when the step would teach the model something, about how the system moves or about what the sensors report. When the goal is out of reach, the first term is the same for every plan, and the information gains are the only thing that tells plans apart. That is what makes the agent explore. There is no separate weight in front of the information gains, but the scale of the preference acts as one. Making $\hat p$ sharper, so that reaching the goal is worth more nats, changes the plan in the same way as shrinking the information gains. In active inference this scale belongs to the model: the preference states, in nats, how much an outcome is worth against what the agent could learn. We use one scale for all three problems (the paper varies it over two orders of magnitude). Within a run, the information gains shrink as the model learns, and the preference takes over.</p>
 </section>
 
-<section class="col" id="heatmap">
+<section id="heatmap">
   <h2>Where the agent is uncertain</h2>
   <p>To see what the information gain does in practice, we can map it over the pendulum's states while the agent learns. There is one complication. The agent plans in a latent space that it learns itself, whose coordinates have no fixed meaning and change every time the model is retrained, so maps drawn in them could not be compared across episodes. We draw the maps over the pendulum's true state instead: its angle $\theta$ and angular velocity $\omega$. (In this section and the next, $\theta$ is the angle, not the model's weights.) For each grid point we take the noise-free observation $y = (\cos\theta, \sin\theta, \omega/8)$, let the agent's encoder map it to a latent state $x$, and evaluate the information gain at that $x$, maximised over the torque for the dynamics. Since $y$ is a one-to-one function of $(\theta, \omega)$, this is the same as a map over observation space.</p>
   <p>Move the slider to see how the map changes as the agent collects data. Before any data the information gain is high everywhere. After one episode it is lower on the states the agent has visited (median 0.04 nats) than away from them (median 0.11 nats over the grid). The highest values are at large angular velocities. The agent goes there next, and in doing so pumps energy into the pendulum.</p>
@@ -155,7 +141,7 @@
   </figure>
 </section>
 
-<section class="col" id="planning">
+<section id="planning">
   <h2>Planning by gradient descent</h2>
   <p>$F_{\text{EFE}}$ is an expectation over futures that the agent imagines with its model. The model is nonlinear, and all steps of one imagined future share the same uncertain parameters, so the expectation has no closed form. The agent estimates it instead: it simulates 16 rollouts with its model, scores them, and lowers the estimate by gradient descent on the parameters of the action posterior. That posterior is a Gaussian squashed into the action limits, whose mean reacts linearly to the state of each rollout,</p>
   <div class="eq">$$
@@ -205,7 +191,7 @@
   </figure>
 </section>
 
-<section class="col" id="loop">
+<section id="loop">
   <h2>The learning loop</h2>
   <p>Planning is one half of the agent. The other half learns the model, and the two run on different clocks: planning at every step, learning every 100 steps.</p>
   <figure class="diagram">
@@ -237,10 +223,9 @@
 </section>
 
 
-<footer class="col">
-  <p>Paper: Wouter W. L. Nuijten and Bert de Vries, <a href="https://arxiv.org/abs/2611.36588">Planning with Expected Free Energy in Learned World Models</a>, arXiv:2611.36588 (2026). Code: to be released.</p>
-</footer>
+<section class="caif-foot">
+  <p>Paper: Wouter W. L. Nuijten and Bert de Vries, <a href="https://arxiv.org/abs/2611.36588">Planning with Expected Free Energy in Learned World Models</a>, arXiv:2611.36588 (2026). Code: <a href="https://github.com/biaslab/gradefe">github.com/biaslab/gradefe</a>.</p>
+</section>
+</div>
 
-<script type="module" src="js/main.js"></script>
-</body>
-</html>
+<script type="module" src="/continuousaif/js/main.js"></script>

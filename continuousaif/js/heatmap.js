@@ -106,4 +106,5 @@ export function initHeatmap(root, H) {
   mapBtns.forEach((b) => b.addEventListener("click", () => { key = b.dataset.map; draw(); }));
   draw();
   new ResizeObserver(() => draw()).observe(root);
+  window.addEventListener("caif:theme", () => draw());
 }
