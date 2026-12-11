@@ -47,7 +47,7 @@
               ]
             }
           }
-    </script> </d-front-matter> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Wouter Nuijten </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">Resume </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="post distill"> <d-title> <h1>Gears.jl</h1> <p>A Julia package for fine-grained scheduling</p> </d-title> <d-article> <h2 id="what-is-gearsjl">What is Gears.jl?</h2> <p>Gears.jl is a Julia package that brings precise timing control to simulation environments through fine-grained job scheduling. Whether you’re building real-time simulations, robotics systems, or event-driven applications, Gears provides the temporal precision you need with an elegant, intuitive API.</p> <p>The package shines in its ability to handle multiple types of jobs simultaneously: timed jobs that execute at regular intervals, ASAP jobs that run as soon as possible, and event-driven jobs that respond to data arriving on channels. What makes Gears particularly powerful is its flexible time management system: you can work with machine time for real-world applications or controllable virtual time for simulations, all while supporting multi-threaded parallel execution. The scheduler intelligently manages job execution, ensuring that tasks run exactly when they should, whether that’s every 200 milliseconds or triggered by specific events.</p> <div class="language-julia highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="n">Gears</span>
+    </script> </d-front-matter> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Wouter Nuijten </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">Resume </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="post distill"> <d-title> <h1>Gears.jl</h1> <p>A Julia package for fine-grained scheduling</p> </d-title> <d-article> <h2 id="what-is-gearsjl">What is Gears.jl?</h2> <p>Gears.jl is a Julia package that brings precise timing control to simulation environments through fine-grained job scheduling. Whether you’re building real-time simulations, robotics systems, or event-driven applications, Gears provides the temporal precision you need with an elegant, intuitive API.</p> <p>The package shines in its ability to handle multiple types of jobs simultaneously: timed jobs that execute at regular intervals, ASAP jobs that run as soon as possible, and event-driven jobs that respond to data arriving on channels. What makes Gears particularly powerful is its flexible time management system: you can work with machine time for real-world applications or controllable virtual time for simulations, all while supporting multi-threaded parallel execution. The scheduler intelligently manages job execution, ensuring that tasks run exactly when they should, whether that’s every 200 milliseconds or triggered by specific events.</p> <div class="language-julia highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="n">Gears</span>
 
 <span class="c"># Schedule a task every 200ms</span>
 <span class="n">every</span><span class="x">(</span><span class="mi">200</span><span class="n">ms</span><span class="x">)</span> <span class="k">do</span> <span class="n">dt</span>
@@ -97,6 +97,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
         },{id: "nav-resume",
           title: "Resume",
           description: "",
@@ -104,7 +111,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "projects-futsal-team-simulator",
+        },{id: "post-expected-free-energy-planned-by-gradient-descent",
+        
+          title: "Expected free energy, planned by gradient descent",
+        
+        description: "An interactive explainer of an active inference agent that plans by gradient descent on the expected free energy, with a Bayesian last-layer world model.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/continuousaif/";
+          
+        },
+      },{id: "projects-futsal-team-simulator",
           title: 'Futsal Team Simulator',
           description: "Simulating player attendance for optimal team size",
           section: "Projects",handler: () => {
