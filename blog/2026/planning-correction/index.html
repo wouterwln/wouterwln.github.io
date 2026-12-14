@@ -1,0 +1,214 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Why there is a policy entropy term in my UAI objective | Wouter Nuijten </title> <meta name="author" content="Wouter Nuijten"> <meta name="description" content="A note on the planning correction of Lázaro-Gredilla et al. in EFE-based planning, and why it turns a softmax over actions into an argmin."> <meta name="keywords" content="active-inference, bayesian-inference, probabilistic-programming, reactive-programming, julia, python, football, sports, betting, machine-learning, artificial-intelligence"> <meta property="og:site_name" content="Wouter Nuijten"> <meta property="og:type" content="article"> <meta property="og:title" content="Wouter Nuijten | Why there is a policy entropy term in my UAI objective"> <meta property="og:url" content="https://wouterwln.github.io/blog/2026/planning-correction/"> <meta property="og:description" content="A note on the planning correction of Lázaro-Gredilla et al. in EFE-based planning, and why it turns a softmax over actions into an argmin."> <meta property="og:image" content="https://wouterwln.github.io/assets/img/wouter_n.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Why there is a policy entropy term in my UAI objective"> <meta name="twitter:description" content="A note on the planning correction of Lázaro-Gredilla et al. in EFE-based planning, and why it turns a softmax over actions into an argmin."> <meta name="twitter:image" content="https://wouterwln.github.io/assets/img/wouter_n.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Wouter Nuijten"
+        },
+        "url": "https://wouterwln.github.io/blog/2026/planning-correction/",
+        "@type": "BlogPosting",
+        "description": "A note on the planning correction of Lázaro-Gredilla et al. in EFE-based planning, and why it turns a softmax over actions into an argmin.",
+        "headline": "Why there is a policy entropy term in my UAI objective",
+        
+        "sameAs": ["https://github.com/wouterwln","https://www.linkedin.com/in/wouter-nuijten-476830a6","https://orcid.org/0009-0007-0689-9300","https://scholar.google.com/citations?user=wCu4lj8AAAAJ","https://twitter.com/wouterwln"],
+        
+        "name": "Wouter Nuijten",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://wouterwln.github.io/blog/2026/planning-correction/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Wouter Nuijten </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">Resume </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Why there is a policy entropy term in my UAI objective</h1> <p class="post-meta"> Created on December 14, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/active-inference"> <i class="fa-solid fa-hashtag fa-sm"></i> active-inference</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>The objective in my <a href="https://proceedings.mlr.press/v337/nuijten26a.html" rel="external nofollow noopener" target="_blank">UAI paper</a>, \(F_{\text{EFE}}\), adds two kinds of entropy corrections to the variational free energy. The EFE corrections turn the free energy into the expected free energy (EFE), and they take up most of the paper. The planning correction, a sum of policy entropies \(\sum_t \mathrm{H}_q[u_t \mid x_{t-1}]\), comes from <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/d39e3ae9a11b79691709a7a6e06a63d9-Paper-Conference.pdf" rel="external nofollow noopener" target="_blank">Lázaro-Gredilla et al. (2024)</a> and gets about one sentence. I’ve had a few questions about that term recently, so here is the longer version.</p> <h2 id="a-posterior-over-policies-is-not-a-decision">A posterior over policies is not a decision</h2> <p>In our <a href="https://openreview.net/forum?id=Kzm8I1oS1s" rel="external nofollow noopener" target="_blank">TMLR paper</a> we wrote EFE-driven action selection as variational free energy minimization on a generative model with extra epistemic priors. Active inference usually states the softmax over the EFE as a rule. In that formulation it comes out of the objective instead: at a stationary point of the free energy, the posterior over plans satisfies</p> \[q^*(\mathbf{u}) \propto p(\mathbf{u}) \exp\big(-G[q^*](\mathbf{u}) - C(\mathbf{u})\big),\] <p>with \(G\) the EFE of the plan and \(C\) a complexity term that charges a plan for beliefs the model doesn’t support. This is a fixed-point equation and not a formula you evaluate once. The epistemic priors depend on the posterior, because information gain can only be measured against what the agent currently believes, so the EFE on the right is computed under the same \(q^*\) whose weights it sets.</p> <p>Either way, the result is a belief about what you are going to do, and an agent can’t execute a belief. So there is always a step after inference, outside the objective, where we pick something. Usually we marginalize to the first action and take the most probable one.</p> <p>That step can pick the wrong action. Take two actions per step and four steps, so sixteen plans. The eight plans that start with \(a\) all have EFE 2. Of the eight that start with \(b\), one has EFE 1, the best plan of the lot, and the other seven are dead ends with EFE 10. Under the softmax, the \(b\)-plans together get weight \(e^{-1} + 7e^{-10} \approx 0.37\), and the \(a\)-plans get \(8\,e^{-2} \approx 1.08\). After normalizing, the first action is \(a\) with probability about 0.75, so the agent goes with \(a\), and from then on it cannot follow the best plan anymore.</p> <p>What I actually want is the action that starts the best plan, the MAP over complete plans, and not the action with the most mass summed over plans. The posterior rewards an action for having many decent continuations, and the agent is only ever going to execute one of them. You can see where the mass comes from in the tree below. The line widths show how much posterior mass flows through each branch.</p> <link rel="stylesheet" href="/planning-correction/style.css"> <figure class="pc" id="pc-widget"> <div class="pc-controls"> <div class="pc-toggle"> <button data-corr="off" class="on">without the planning correction</button> <button data-corr="on">with the planning correction</button> </div> <label>plans after <em>a</em> with EFE below 10 <input type="range" name="k" min="1" max="8" step="1" value="8"> <span class="pc-k">8</span></label> <label>their EFE <input type="range" name="g" min="0.5" max="4" step="0.1" value="2"> <span class="pc-g">2.0</span></label> </div> <svg class="pc-tree" role="img" aria-label="A tree of sixteen plans with the posterior mass of each plan"></svg> <div class="pc-first"> <span>q(u₁ = a)</span><div class="pc-row-track"><div class="pc-bar-a"></div></div> <span class="pc-val-a"></span> <span>q(u₁ = b)</span><div class="pc-row-track"><div class="pc-bar-b"></div></div> <span class="pc-val-b"></span> </div> <p class="pc-readout" aria-live="polite"></p> <figcaption>Each path from the root to a leaf is a plan of four actions. Hover a leaf to see its actions. The bars at the bottom are the mass on the first action, which is what the agent executes.</figcaption> </figure> <script type="module" src="/planning-correction/widget.js"></script> <h2 id="where-the-spread-comes-from">Where the spread comes from</h2> <p>The spread comes from the entropy term that every free energy has. Over a finite set of options with fixed costs \(\ell(a)\),</p> \[\min_q \sum_a q(a)\big(\log q(a) + \ell(a)\big) \quad\text{gives}\quad q(a) \propto e^{-\ell(a)},\] <p>because the negative entropy rewards spreading mass. Remove that term and \(\sum_a q(a)\,\ell(a)\) is linear in \(q\), so it is minimized by putting all the mass on the cheapest option. That’s an argmin. In the TMLR objective the costs move with \(q\), which is why you get a fixed point instead of a closed form, but the spread has the same source: the term \(\log q(\mathbf{u})\) in the free energy.</p> <p>Lázaro-Gredilla et al. use exactly this. They write the posterior step by step, with a state-conditioned policy \(q(u_t \mid x_{t-1})\), and add the entropy of that policy back to the free energy. It cancels the \(-\mathrm{H}_q[u_t \mid x_{t-1}]\) inside the free energy, the objective becomes linear in the policy, and the optimal policy in each state puts all its mass on the best action. Their point is that this is the difference between inference and planning: inference averages over your own actions like over any other unknown, and planning picks them.</p> <h2 id="plugging-in-the-efe">Plugging in the EFE</h2> <p>This is the part I should have spelled out in the paper. The correction doesn’t care what the cost is. In \(F_{\text{EFE}}\) the EFE corrections and the planning correction sit side by side, and once the policy entropy cancels, each action in each state is scored by the same three things that weigh a plan in the TMLR fixed point: its action prior, the EFE, and the complexity, counted from that action to the end of the horizon. Call that score \(\ell(u)\), as in the toy example above. With the correction, the policy in each state puts all its mass on the action with the lowest \(\ell\). Without it, you get the softmax of the same \(\ell\). In the tree above, switch the correction on: all the mass moves onto the single plan with EFE 1, and the agent’s first action flips to \(b\).</p> <p>It also fixes the example above, and it does so at every step. Without the correction, the value of a state is a soft minimum \(-\log \sum_u e^{-\ell(u)}\) over its actions, which is lower when a state has many acceptable actions. That’s the same problem as in the tree, one step deeper. With the correction the value of a state is the cost of its best action, which is the dynamic programming recursion with the EFE where a reward would normally be. In the message-passing scheme from the paper, this shows up as the backward message taking a max over actions instead of a sum. Active inference often sharpens the softmax over plans with a precision \(\gamma\), as in \(q(\mathbf{u}) \propto \exp(-\gamma G(\mathbf{u}))\) (<a href="https://doi.org/10.1080/17588928.2015.1020053" rel="external nofollow noopener" target="_blank">Friston et al., 2015</a>). As \(\gamma \to \infty\) that softmax also becomes an argmin. The planning correction gets the argmin from the objective itself, without a precision parameter.</p> <h2 id="a-few-caveats">A few caveats</h2> <p>The tree has deterministic transitions, so “best action in every state” is the same as “first action of the best plan”, which is the MAP I asked for above. With stochastic transitions the agent can’t know which state it will be in, so the posterior over complete plans \(q(\mathbf{u})\) spreads over several plans, because different states call for different actions. The policy can still put all its mass on one action in each state. Each action is then scored by the average cost over the states it can lead to, but only if the posterior transitions \(q(x_t \mid x_{t-1}, \theta, u_t)\) equal the model’s. If they are free, the posterior leans toward the transitions that turn out well, and the agent becomes optimistic. That deserves its own post.</p> <p>The argmin is also a statement about one coordinate. \(F_{\text{EFE}}\) is linear in the policy when the rest of the posterior is held fixed: the transition beliefs, the observation beliefs and the conditional parameter beliefs that give the novelty term. Clamping the parameter belief during planning, as in the paper, fixes only the marginal \(q(\theta)\), and the conditional beliefs stay free, which is where the drive to learn comes from. The joint problem over all of these is still a fixed point, and the opposing signs of the corrections can make it a saddle. In the message passing, any deterministic policy satisfies the fixed-point condition, and it’s the damped updates from uniform channels that move the policy toward the cheapest actions.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Wouter Nuijten. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-V54TTLHSH0"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-V54TTLHSH0");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-home",
+    title: "Home",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "Publications",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "My projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-resume",
+          title: "Resume",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-why-there-is-a-policy-entropy-term-in-my-uai-objective",
+        
+          title: "Why there is a policy entropy term in my UAI objective",
+        
+        description: "A note on the planning correction of Lázaro-Gredilla et al. in EFE-based planning, and why it turns a softmax over actions into an argmin.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/planning-correction/";
+          
+        },
+      },{id: "post-expected-free-energy-planned-by-gradient-descent",
+        
+          title: "Expected free energy, planned by gradient descent",
+        
+        description: "An interactive explainer of an active inference agent that plans by gradient descent on the expected free energy, with a Bayesian last-layer world model.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/continuousaif/";
+          
+        },
+      },{id: "projects-futsal-team-simulator",
+          title: 'Futsal Team Simulator',
+          description: "Simulating player attendance for optimal team size",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2021-7-12-team-sim/";
+            },},{id: "projects-american-psycho-business-card-generator",
+          title: 'American Psycho Business Card Generator',
+          description: "Web app to generate business cards in the style of American Psycho",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2023-2-10-americ-psych/";
+            },},{id: "projects-rxenvironments-jl",
+          title: 'RxEnvironments.jl',
+          description: "A Julia package for designing Active Inference environments",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2023-9-18-rxenvironments/";
+            },},{id: "projects-johnny-cash-a-bayesian-football-betting-bot",
+          title: 'Johnny Cash: A Bayesian Football Betting Bot',
+          description: "Improving TrueSkill for football match prediction",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2023-11-15-trueskill-betting/";
+            },},{id: "projects-learning-real-life-football-tactics",
+          title: 'Learning Real-Life Football Tactics',
+          description: "Using Active Inference to learn optimal football strategies",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2024-1-15-football-tactics/";
+            },},{id: "projects-rxinfer-jl",
+          title: 'RxInfer.jl',
+          description: "Reactive message passing for Bayesian inference in Julia",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2024-3-1-rxinfer/";
+            },},{id: "projects-graphppl-jl",
+          title: 'GraphPPL.jl',
+          description: "The probabilistic programming language powering RxInfer.jl",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2024-4-14-graphppl/";
+            },},{id: "projects-gears-jl",
+          title: 'Gears.jl',
+          description: "A Julia package for fine-grained scheduling",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2025-10-15-gears/";
+            },},{id: "projects-planning-with-expected-free-energy",
+          title: 'Planning with expected free energy',
+          description: "An interactive explainer of an agent that learns pendulum, mountain car and cart-pole from scratch",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2026-11-23-continuousaif/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%77.%77.%6C.%6E%75%69%6A%74%65%6E@%74%75%65.%6E%6C", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/wouterwln", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/wouter-nuijten-476830a6", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0007-0689-9300", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=wCu4lj8AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/wouterwln", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

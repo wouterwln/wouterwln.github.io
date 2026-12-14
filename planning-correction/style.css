@@ -1,0 +1,192 @@
+.pc {
+  --pc-surface: #f2f0ea;
+  --pc-paper: #fbfaf7;
+  --pc-ink: #1d1c1a;
+  --pc-ink-2: #4a4843;
+  --pc-ink-3: #8a877f;
+  --pc-rule: #d9d5cb;
+  --pc-a: #2f6fdf;
+  --pc-b: #d0641c;
+  --pc-warn: #b3261e;
+  --pc-font: Inter, system-ui, -apple-system, sans-serif;
+}
+:root[data-theme="dark"] .pc {
+  --pc-surface: #1f1f1c;
+  --pc-paper: #161614;
+  --pc-ink: #ecebe6;
+  --pc-ink-2: #c4c2bb;
+  --pc-ink-3: #8c8a83;
+  --pc-rule: #3a3934;
+  --pc-a: #5f8ff0;
+  --pc-b: #e07a35;
+  --pc-warn: #f2a19b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pc {
+    --pc-surface: #1f1f1c;
+    --pc-paper: #161614;
+    --pc-ink: #ecebe6;
+    --pc-ink-2: #c4c2bb;
+    --pc-ink-3: #8c8a83;
+    --pc-rule: #3a3934;
+    --pc-a: #5f8ff0;
+    --pc-b: #e07a35;
+    --pc-warn: #f2a19b;
+  }
+}
+
+.pc {
+  margin: 26px 0 30px;
+  padding: 14px 14px 10px;
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-rule);
+  border-radius: 8px;
+  font-family: var(--pc-font);
+  color: var(--pc-ink);
+}
+.pc .pc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--pc-ink-2);
+}
+.pc .pc-toggle {
+  display: flex;
+  gap: 4px;
+}
+.pc button {
+  font: 500 13px var(--pc-font);
+  color: var(--pc-ink);
+  background: var(--pc-paper);
+  border: 1px solid var(--pc-rule);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.pc button:hover {
+  border-color: var(--pc-ink-3);
+}
+.pc button.on {
+  background: var(--pc-ink);
+  color: var(--pc-paper);
+  border-color: var(--pc-ink);
+}
+.pc label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.pc input[type="range"] {
+  width: 120px;
+  accent-color: var(--pc-a);
+}
+.pc svg.pc-tree {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pc .pc-edge {
+  fill: none;
+  stroke-linecap: round;
+  transition:
+    stroke-width 0.45s ease,
+    opacity 0.45s ease;
+}
+.pc .pc-edge.pc-a {
+  stroke: var(--pc-a);
+}
+.pc .pc-edge.pc-b {
+  stroke: var(--pc-b);
+}
+.pc .pc-root {
+  fill: var(--pc-ink);
+}
+.pc .pc-act {
+  font: 500 13px var(--pc-font);
+  fill: var(--pc-ink-2);
+  stroke: var(--pc-surface);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.pc .pc-head {
+  font: 11px var(--pc-font);
+  fill: var(--pc-ink-3);
+}
+.pc .pc-efe,
+.pc .pc-mass {
+  font: 12px var(--pc-font);
+  fill: var(--pc-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pc .pc-efe.pc-dead {
+  fill: var(--pc-ink-3);
+}
+.pc .pc-track {
+  fill: var(--pc-rule);
+  opacity: 0.5;
+}
+.pc .pc-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+}
+.pc .pc-bar.pc-a {
+  fill: var(--pc-a);
+}
+.pc .pc-bar.pc-b {
+  fill: var(--pc-b);
+}
+.pc .pc-hit {
+  fill: transparent;
+}
+.pc .pc-leaf:hover .pc-track {
+  opacity: 1;
+}
+.pc .pc-first {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: var(--pc-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pc .pc-first .pc-row-track {
+  height: 12px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--pc-rule) 50%, transparent);
+  overflow: hidden;
+}
+.pc .pc-first .pc-row-track > div {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.45s ease;
+}
+.pc .pc-bar-a {
+  background: var(--pc-a);
+}
+.pc .pc-bar-b {
+  background: var(--pc-b);
+}
+.pc .pc-readout {
+  min-height: 2.8em;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pc-ink);
+}
+.pc .pc-readout.pc-wrong {
+  color: var(--pc-warn);
+}
+.pc figcaption {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--pc-ink-2);
+  margin-top: 8px;
+}
