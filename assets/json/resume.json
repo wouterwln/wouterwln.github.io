@@ -60,6 +60,13 @@
   ],
   "publications": [
     {
+      "title": "Sample-Efficient Bayes-Adaptive Control by Active Inference Message Passing",
+      "publisher": "Transactions on Machine Learning Research",
+      "releaseDate": "2026",
+      "url": "https://openreview.net/forum?id=HsUJABwPyf",
+      "summary": "First author."
+    },
+    {
       "title": "Expected Free Energy-Based Planning as Variational Inference",
       "publisher": "Transactions on Machine Learning Research",
       "releaseDate": "2026",

@@ -1,5 +1,21 @@
 ---
 ---
+@article{nuijten_sample_2026,
+  abbr              = {Active Inference},
+  bibtex_show       = {true},
+  title             = {Sample-Efficient {{Bayes-Adaptive}} Control by {{Active Inference Message Passing}}},
+  author            = {Nuijten, Wouter W. L. and {de Vries}, Bert},
+  year              = 2026,
+  month             = dec,
+  journal           = {Transactions on Machine Learning Research},
+  issn              = {2835-8856},
+  url               = {https://openreview.net/forum?id=HsUJABwPyf},
+  code              = {https://github.com/biaslab/MP-AIF-BARL-JAX},
+  selected          = {true},
+  preview           = {nuijten_sample_2026.gif},
+  abstract          = {Bayes-adaptive reinforcement learning asks an agent to control a system while it learns task parameters that persist across episodes. Exact Bayes-adaptive planning is intractable, and practical planners approximate it: posterior sampling explores by randomizing over models without valuing information, tree search values information only through reward within a truncated horizon, and information-directed sampling values it for the next action only. Active inference plans with the Expected Free Energy, which weighs expected reward against what a plan's observations would reveal about the state and the parameter, and Active Inference Message Passing (AIF-MP) minimizes this objective by message passing, but only within a single episode. We carry AIF-MP's parameter belief across episodes with a filter on the planning factor graph, and attach persistent and episodic parameter components only to the model tensors they govern, so that planning cost grows linearly in the number of components. On four discrete benchmarks, AIF-MP has the highest early-window return of all methods, and a matched message-passing planner without the corrections that turn planning as inference into EFE-based planning falls behind in both evaluation windows on every benchmark; final control depends on the task. The matched comparison attributes this advantage to these corrections taken together. We argue that the advantage comes from how the complete objective weighs information against reward: while the posterior is broad, it credits an observation for what it reveals, even when the payoff falls in a later episode, and as the posterior concentrates it turns to reward. The same credit goes to parts of the parameter that control does not use. On Door-Code, posterior sampling matches AIF-MP's final return without identifying the full parameter, so identifying the parameter is not necessary for control.}
+}
+
 @misc{nuijten_planning_2026,
   abbr              = {Active Inference},
   bibtex_show       = {true},
