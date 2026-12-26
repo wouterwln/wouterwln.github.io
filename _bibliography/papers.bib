@@ -1,19 +1,19 @@
 ---
 ---
 @article{nuijten_sample_2026,
-  abbr              = {Active Inference},
-  bibtex_show       = {true},
-  title             = {Sample-Efficient {{Bayes-Adaptive}} Control by {{Active Inference Message Passing}}},
-  author            = {Nuijten, Wouter W. L. and {de Vries}, Bert},
-  year              = 2026,
-  month             = dec,
-  journal           = {Transactions on Machine Learning Research},
-  issn              = {2835-8856},
-  url               = {https://openreview.net/forum?id=HsUJABwPyf},
-  code              = {https://github.com/biaslab/MP-AIF-BARL-JAX},
-  selected          = {true},
-  preview           = {nuijten_sample_2026.gif},
-  abstract          = {Bayes-adaptive reinforcement learning asks an agent to control a system while it learns task parameters that persist across episodes. Exact Bayes-adaptive planning is intractable, and practical planners approximate it: posterior sampling explores by randomizing over models without valuing information, tree search values information only through reward within a truncated horizon, and information-directed sampling values it for the next action only. Active inference plans with the Expected Free Energy, which weighs expected reward against what a plan's observations would reveal about the state and the parameter, and Active Inference Message Passing (AIF-MP) minimizes this objective by message passing, but only within a single episode. We carry AIF-MP's parameter belief across episodes with a filter on the planning factor graph, and attach persistent and episodic parameter components only to the model tensors they govern, so that planning cost grows linearly in the number of components. On four discrete benchmarks, AIF-MP has the highest early-window return of all methods, and a matched message-passing planner without the corrections that turn planning as inference into EFE-based planning falls behind in both evaluation windows on every benchmark; final control depends on the task. The matched comparison attributes this advantage to these corrections taken together. We argue that the advantage comes from how the complete objective weighs information against reward: while the posterior is broad, it credits an observation for what it reveals, even when the payoff falls in a later episode, and as the posterior concentrates it turns to reward. The same credit goes to parts of the parameter that control does not use. On Door-Code, posterior sampling matches AIF-MP's final return without identifying the full parameter, so identifying the parameter is not necessary for control.}
+  abbr        = {Active Inference},
+  bibtex_show = {true},
+  title       = {Sample-Efficient {{Bayes-Adaptive}} Control by {{Active Inference Message Passing}}},
+  author      = {Nuijten, Wouter W. L. and {de Vries}, Bert},
+  year        = 2026,
+  month       = dec,
+  journal     = {Transactions on Machine Learning Research},
+  issn        = {2835-8856},
+  url         = {https://openreview.net/forum?id=HsUJABwPyf},
+  code        = {https://github.com/biaslab/MP-AIF-BARL-JAX},
+  selected    = {true},
+  preview     = {nuijten_sample_2026.gif},
+  abstract    = {Bayes-adaptive reinforcement learning asks an agent to control a system while it learns task parameters that persist across episodes. Exact Bayes-adaptive planning is intractable, and practical planners approximate it: posterior sampling explores by randomizing over models without valuing information, tree search values information only through reward within a truncated horizon, and information-directed sampling values it for the next action only. Active inference plans with the Expected Free Energy, which weighs expected reward against what a plan's observations would reveal about the state and the parameter, and Active Inference Message Passing (AIF-MP) minimizes this objective by message passing, but only within a single episode. We carry AIF-MP's parameter belief across episodes with a filter on the planning factor graph, and attach persistent and episodic parameter components only to the model tensors they govern, so that planning cost grows linearly in the number of components. On four discrete benchmarks, AIF-MP has the highest early-window return of all methods, and a matched message-passing planner without the corrections that turn planning as inference into EFE-based planning falls behind in both evaluation windows on every benchmark; final control depends on the task. The matched comparison attributes this advantage to these corrections taken together. We argue that the advantage comes from how the complete objective weighs information against reward: while the posterior is broad, it credits an observation for what it reveals, even when the payoff falls in a later episode, and as the posterior concentrates it turns to reward. The same credit goes to parts of the parameter that control does not use. On Door-Code, posterior sampling matches AIF-MP's final return without identifying the full parameter, so identifying the parameter is not necessary for control.}
 }
 
 @misc{nuijten_planning_2026,
@@ -57,27 +57,33 @@
   primaryclass      = {cs.AI},
   preview           = {nuijten_what_2026.gif},
   selected          = {true},
+  code              = {https://github.com/biaslab/UAI-MP-AIF-JAX},
   google_scholar_id = {hqOjcs7Dif8C},
   abstract          = {Active inference casts decision-making as inference, with the Expected Free Energy (EFE) providing an objective that unifies goal-seeking and information-gathering behavior. Recent work showed that EFE minimization can be reformulated as Variational Free Energy (VFE) minimization on a generative model augmented with epistemic priors, but left open how this formulation relates to other inference-based planning methods and whether it admits efficient message-passing implementations. Here we address both questions. First, we show that active inference is variational inference with specific entropy corrections to the VFE. Different planning-as-inference methods correspond to different corrections, each yielding a distinct objective; active inference is the variant whose corrections yield the Expected Free Energy. Second, we derive a message-passing scheme by introducing a channel reparameterization that re-localizes the entropy corrections into a standard Bethe free energy. Experiments on three grid-world environments with distinct uncertainty profiles show that the dynamics channel drives spatial information gathering when observations are decisive, the observation channel is critical when observations are merely suggestive, and only the full active inference objective performs robustly across all regimes.}
 }
 
-@misc{nuijten_factor_2026,
+@inproceedings{nuijten_factor_2026,
   abbr              = {Bayesian Inference},
   bibtex_show       = {true},
   title             = {A {{Factor Graph Approach}} to {{Scalable Multi-Output Gaussian Process Regression}}},
   author            = {Nuijten, Wouter W. L. and {van Pelt}, Esther G. and Podusenko, Albert and {\c{S}}en{\"o}z, {\.{I}}smail and Kouw, Wouter M.},
+  booktitle         = {Proceedings of the 13th {{International Conference}} on {{Probabilistic Graphical Models}}},
   year              = 2026,
-  month             = aug,
-  number            = {arXiv:2608.11917},
+  month             = sep,
+  volume            = {343},
+  pages             = {677--696},
+  series            = {Proceedings of Machine Learning Research},
   eprint            = {2608.11917},
   archiveprefix     = {arXiv},
   primaryclass      = {cs.LG},
-  publisher         = {arXiv},
+  publisher         = {PMLR},
+  issn              = {2640-3498},
   doi               = {10.48550/arXiv.2608.11917},
   arxiv             = {2608.11917},
-  url               = {https://arxiv.org/abs/2608.11917},
+  url               = {https://proceedings.mlr.press/v343/nuijten26a.html},
   preview           = {nuijten_factor_2026.png},
   abstract          = {Multi-output Gaussian process regression scales cubically in the number of observations times outputs, and dense kernel-matrix methods need bespoke handling whenever different outputs are observed at different inputs. We express multi-output Gaussian process regression as a Forney-style factor graph in which a nearest-neighbor chain orders a fixed candidate set of C inputs into a one-dimensional sequence. Along this chain, latent Mat{\'e}rn processes evolve through linear-Gaussian transition factors, while the linear model of coregionalization mixes L latent processes into D outputs through a deterministic mixing factor and per-output scalar observation factors. Posterior computation reduces to exact Gaussian message passing on the chain at cost O(C(DL^2 + L^3)) after chain construction, and missing observations omit their local factor without any covariance-matrix restructuring. The formulation therefore scales in the number of data samples and in the rate of missing observations, while remaining best suited to candidate sets in low input dimension. We compare the factor-graph formulation against an exact kernel-matrix baseline, a sparse-variational inducing-point baseline, and a nearest-neighbor baseline on a synthetic input-dimension sweep and on electricity time series forecasting. At low input dimension the factor-graph posterior tracks the exact kernel-matrix posterior closely, and the gap grows gradually as input dimension increases while staying competitive with both approximate baselines. On the electricity time series our factor-graph formulation matches all three baselines in forecast accuracy while scaling linearly in the number of data points, where the exact kernel-matrix method becomes infeasible and the inducing-point baseline remains substantially slower.},
+  code              = {https://github.com/biaslab/PGM_2026_SSMOGP},
   google_scholar_id = {YOwf2qJgpHMC}
 }
 
@@ -95,6 +101,7 @@
   doi               = {10.48550/arXiv.2607.19518},
   arxiv             = {2607.19518},
   url               = {https://arxiv.org/abs/2607.19518},
+  code              = {https://github.com/biaslab/EFEPolicyCoordinate},
   google_scholar_id = {KlAtU1dfN6UC},
   preview           = {nuijten_sophisticated_2026.png},
   abstract          = {Sophisticated Inference is a variant of active inference often associated with recursive belief modeling and tree search. We argue that its central computational role is simpler: within a planning horizon, it makes active inference closed-loop by allowing future actions to depend on future states and observations. This closed-loop structure can be represented in the epistemic-prior variational free energy framework. Epistemic priors supply the active-inference objective, while a joint posterior over future states and actions supplies the state-contingent control structure. We evaluate this decomposition in the Reactivity Maze, a stochastic benchmark designed to separate epistemic incentive from inner-horizon closed-loop control. The comparison includes three variational objectives with the same state-action posterior family, an action-state factorized active inference objective, Sophisticated Inference, and standard Expected Free Energy planning. The results show that neither ingredient is sufficient on its own. Methods without an epistemic component do not seek information, while methods that prevent future actions from depending on future states cannot turn information into reliable goal-reaching. By contrast, both Sophisticated Inference and full-joint epistemic-prior active inference solve the environment by combining epistemic drive with closed-loop inference. These results show that the advantage associated with Sophisticated Inference need not be specific to tree search itself. It arises from the closed-loop form of active inference, and this form can be represented in epistemic-prior variational inference when the posterior keeps future actions dependent on future states.}
@@ -115,6 +122,7 @@
   doi               = {10.48550/arXiv.2608.09512},
   arxiv             = {2608.09512},
   url               = {https://arxiv.org/abs/2608.09512},
+  code              = {https://github.com/atomresearch/RGMs},
   google_scholar_id = {ULOm3_A8WrAC},
   preview           = {zaghw_renormalising_2026.png},
   abstract          = {Active inference offers a unified framework for perception, learning, and action, but scaling discrete active-inference models to rich spatial and temporal domains remains difficult. Renormalising generative models (RGMs) address this challenge by composing discrete generative models across spatial and temporal scales, coarse-graining lower-level states and paths into higher-level causes for objects, events, and action. However, fully reproducing and adapting the framework remains difficult: the mathematical exposition is compact, and the reference implementations are deeply integrated within specialized software environments, leaving many algorithmic details implicit. This paper addresses these challenges by providing a self-contained, derivation-oriented account of RGMs together with an open, verified implementation. We explain how the hierarchy is built, how beliefs and actions are updated within it, and how information is passed between levels. Where the published equations and implementation differ in emphasis, we make those choices explicit and explain their modelling consequences. By clarifying the theory and separating it from its original implementation context, this work lowers practical barriers to entry and makes RGMs more transparent, auditable, and reproducible, providing a foundation for future quantitative evaluation and development on machine-learning benchmarks.}
@@ -129,12 +137,16 @@
   journal           = {Transactions on Machine Learning Research},
   issn              = {2835-8856},
   selected          = {true},
+  arxiv             = {2606.20658},
   preview           = {nuijten_expected_2026.png},
+  code              = {https://github.com/biaslab/EpistemicPriorsGradientDescentJAX},
   google_scholar_id = {kNdYIx-mwKoC},
-  url               = {https://openreview.net/forum?id=Kzm8I1oS1s}
+  url               = {https://openreview.net/forum?id=Kzm8I1oS1s},
+  abstract          = {Planning under uncertainty requires agents to balance goal achievement with information gathering. Active inference addresses this through the Expected Free Energy (EFE), a cost function that unifies instrumental and epistemic objectives. However, existing EFE-based methods typically employ specialized optimization procedures that are difficult to extend or analyze. In this paper, we show that EFE-based planning can be formulated as Variational Free Energy minimization on a generative model augmented with epistemic priors. Our main result demonstrates that minimizing a Variational Free Energy functional with appropriately chosen priors yields a decomposition into expected plan costs (the EFE) plus a complexity term. This formulation reinforces theoretical consistency with the Free Energy Principle by casting planning as the same inferential process that governs perception and learning. We validate our approach on three environments of increasing complexity: a deterministic T-maze, a stochastic Reactivity Maze, and a partially observable MiniGrid DoorKey-8x8 environment. The experiments demonstrate that the epistemic priors induce information-seeking behavior, that the variational formulation yields policy-based inference outperforming plan-based methods under stochastic transitions, and that temporal factorization enables scalability to environments where existing tabular active inference methods cannot operate.}
 }
 
 @article{hidalgo-araya_probabilistic_2026,
+  abbr              = {Bayesian Inference},
   title             = {A {{Probabilistic Generative Model}} for {{Spectral Speech Enhancement}}},
   bibtex_show       = {true},
   author            = {{Hidalgo-Araya}, Marco and Tresor, Raphael and {van Erp}, Bart and Nuijten, Wouter W. L. and {van de Laar}, Thijs and {de Vries}, Bert},
@@ -146,6 +158,8 @@
   urldate           = {2026-05-23},
   abstract          = {Speech enhancement in hearing aids remains difficult in nonstationary acoustic environments. This paper introduces AIDA-2, a unified modular framework that formulates signal processing, learning, and personalization as Bayesian inference with explicit uncertainty tracking. The proposed framework replaces ad hoc algorithm design with a single probabilistic generative model that continuously adapts to changing acoustic conditions and user preferences. It extends spectral subtraction with principled mechanisms for in situ personalization and adaptation to acoustic context. The system is implemented as an interconnected probabilistic state-space model, and inference is performed via variational message passing in the RxInfer.jl probabilistic programming environment, enabling real-time Bayesian processing under hearing-aid constraints. We focus the evaluation on the warped-frequency filter bank (WFB) and speech enhancement model (SEM), evaluated on the public VoiceBank+DEMAND corpus. Additionally, an acoustic context model (ACM) and end-user model (EUM) are described architecturally. The evaluated system requires 85 parameters, two orders of magnitude fewer than the tens of thousands to millions of trainable parameters used by contemporary deep-learning baselines. This proof of concept establishes an interpretable, data-efficient foundation for uncertainty-aware hearing-aid processing, pointing toward devices that learn continuously through probabilistic inference.},
   keywords          = {Bayesian Inference,Belief Propagation,Filtering,Filters,Forney-style Factor Graphs,Hearing Aids,Licenses,Modeling,Noise,Nuclear facility regulation,Probabilistic Graphical Models,Scanning electron microscopy,Speech,Speech enhancement,Speech Enhancement,Timing,Variational Inference,Variational Message Passing},
+  arxiv             = {2603.28436},
+  code              = {https://github.com/biaslab/Publication_Spectral_Subtraction},
   google_scholar_id = {ufrVoPGSRksC},
   preview           = {aida2.png}
 }
@@ -178,7 +192,9 @@
   volume            = {38},
   pages             = {8788--8827},
   publisher         = {Curran Associates, Inc.},
-  preview           = {qblr.png}
+  preview           = {qblr.png},
+  abstract          = {This paper introduces the Quotient Bayesian Learning Rule, an extension of natural-gradient Bayesian updates to probability models that fall outside the exponential family. Building on the observation that many heavy-tailed and otherwise non-exponential distributions arise as marginals of minimal exponential families, we prove that such marginals inherit a unique Fisher--Rao information geometry via the quotient-manifold construction. Exploiting this geometry, we derive the Quotient Natural Gradient algorithm, which takes steepest-descent steps in the well-structured covering space, thereby guaranteeing parameterization-invariant optimization in the target space. Empirical results on the Student-$t$ distribution confirm that our method converges more rapidly and attains higher-quality solutions than previous variants of the Bayesian Learning Rule. These findings position quotient geometry as a unifying tool for efficient and principled inference across a broad class of latent-variable models.},
+  url               = {https://openreview.net/forum?id=XDisynd63Y}
 }
 
 @inproceedings{nuijten_message_2026,
@@ -202,6 +218,7 @@
   primaryclass      = {cs},
   arxiv             = {2508.02197},
   selected          = {true},
+  code              = {https://github.com/biaslab/EFEasVFE},
   google_scholar_id = {0EnyYjriUFMC},
   preview           = {minigrid.gif},
   award             = {The paper was awarded the best technical paper award at the International Workshop on Active Inference 2025},
@@ -225,6 +242,7 @@
   arxiv             = {2509.25482},
   selected          = {false},
   preview           = {marxefe.gif},
+  code              = {https://github.com/biaslab/IWAI2025-MARXEFE-MP},
   google_scholar_id = {LkGwnXOMwfcC},
   abstract          = {We present the design of an autoregressive active inference agent in the form of message passing on a factor graph. Expected free energy is derived and distributed across a planning graph. The proposed agent is validated on a robot navigation task, demonstrating exploration and exploitation in a continuous-valued observation space with bounded continuous-valued actions. Compared to a classical optimal controller, the agent modulates action based on predictive uncertainty, arriving later but with a better model of the robot's dynamics.}
 }
@@ -257,6 +275,7 @@
   author            = {Lukashchuk, Mykola and Nuijten, Wouter W. L. and Bagaev, Dmitry and {\c{S}}en{\"o}z, {\.{I}}smail and {de Vries}, Bert},
   booktitle         = {NeurIPS 2024 Workshop on Bayesian Decision-making and Uncertainty},
   year              = {2024},
+  code              = {https://github.com/biaslab/GradientFreeVI},
   google_scholar_id = {IjCSPb-OGe4C},
   month             = {12},
   html              = {https://openreview.net/pdf?id=QBbc0L5Zpb},
@@ -280,7 +299,8 @@
   publisher         = {MDPI},
   code              = {https://github.com/reactivebayes/GraphPPL.jl},
   google_scholar_id = {zYLM7Y9cAGgC},
-  html              = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11592988/}
+  html              = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11592988/},
+  abstract          = {This paper presents GraphPPL.jl, a novel probabilistic programming language designed for graphical models. GraphPPL.jl uniquely represents probabilistic models as factor graphs. A notable feature of GraphPPL.jl is its model nesting capability, which facilitates the creation of modular graphical models and significantly simplifies the development of large (hierarchical) graphical models. Furthermore, GraphPPL.jl offers a plugin system to incorporate inference-specific information into the graph, allowing integration with various well-known inference engines. To demonstrate this, GraphPPL.jl includes a flexible plugin to define a Constrained Bethe Free Energy minimization process, also known as variational inference. In particular, the Constrained Bethe Free Energy defined by GraphPPL.jl serves as a potential inference framework for numerous well-known inference backends, making it a versatile tool for diverse applications. This paper details the design and implementation of GraphPPL.jl, highlighting its power, expressiveness, and user-friendliness. It also emphasizes the clear separation between model definition and inference while providing developers with extensibility and customization options. This establishes GraphPPL.jl as a high-level user interface language that allows users to create complex graphical models without being burdened with the complexity of inference while allowing backend developers to easily adopt GraphPPL.jl as their frontend language.}
 }
 
 @inproceedings{nuijten_reactive_2024,
@@ -294,7 +314,7 @@
   eprint            = {2409.11087},
   archiveprefix     = {arXiv},
   primaryclass      = {eess},
-  doi               = {10.48550/arXiv.2409.11087},
+  doi               = {10.1007/978-3-031-77138-5_10},
   organization      = {Springer},
   code              = {https://github.com/reactivebayes/RxEnvironments.jl},
   google_scholar_id = {qjMakFHDy7sC},
@@ -318,9 +338,11 @@
   doi               = {10.1007/978-3-031-77138-5_6},
   url               = {https://doi.org/10.1007/978-3-031-77138-5_6},
   organization      = {Springer},
+  code              = {https://github.com/biaslab/OnlineMessagePassingDirichletProcess},
   google_scholar_id = {UeHWp8X0CEIC},
   month             = {9},
-  html              = {https://link.springer.com/chapter/10.1007/978-3-031-77138-5_6}
+  html              = {https://link.springer.com/chapter/10.1007/978-3-031-77138-5_6},
+  abstract          = {Generative or probabilistic modeling is crucial for developing intelligent agents that can reason about their environment. However, designing these models manually for complex tasks is often infeasible. Structure learning addresses this challenge by automating model creation based on sensory observations, balancing accuracy with complexity. Central to structure learning is Bayesian model comparison, which provides a principled framework for evaluating models based on their evidence. This paper focuses on model expansion and introduces an online message passing procedure using Dirichlet processes, a prominent prior in non-parametric Bayesian methods. Our approach builds on previous work by automating Bayesian model comparison using message passing based on variational free energy minimization. We derive novel message passing update rules to emulate Dirichlet processes, offering a flexible and scalable method for online structure learning. Our method generalizes to arbitrary models and treats structure learning identically to state estimation and parameter learning. The experimental results validate the effectiveness of our approach on an infinite mixture model.}
 }
 
 @inproceedings{nuijten_node_2024,
@@ -336,6 +358,7 @@
   doi               = {10.1007/978-3-031-58547-0_9},
   url               = {https://doi.org/10.1007/978-3-031-58547-0_9},
   organization      = {Springer},
+  code              = {https://github.com/wouterwln/NeuralFactorTrees},
   google_scholar_id = {2osOgNQ5qMEC},
   month             = {4},
   preview           = {particleshower.png},
@@ -357,6 +380,7 @@
   issn              = {1099-4300},
   month             = {7},
   publisher         = {MDPI},
+  code              = {https://github.com/biaslab/AutomatingModelComparison},
   google_scholar_id = {roLk4NBRz8UC},
   html              = {https://www.mdpi.com/1099-4300/25/8/1138},
   arxiv             = {2306.05965},
@@ -373,7 +397,8 @@
   publisher         = {CEUR-WS.org},
   google_scholar_id = {u5HHmVD_uO8C},
   html              = {http://star.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-2841/SIMPLIFY_7.pdf},
-  preview           = {easyspark.png}
+  preview           = {easyspark.png},
+  abstract          = {Today's data deluge calls for novel, scalable data handling and processing solutions. Spark has emerged as a popular distributed in-memory computing engine for processing and analysing a large amount of data in parallel. However, the way parallel processing pipelines are designed is fundamentally different from traditional programming techniques, and hence most programmers are either unable to start using Spark, or are not utilising Spark to the maximum of its potential. This study describes an easier entry point into Spark. We design and implement a GUI that allows any programmer with knowledge of a standard programming language (e.g., Python or Java) to write Spark applications effortlessly and interactively, and to submit and execute them to large clusters.}
 }
 
 @inproceedings{burch_finding_2019,
@@ -392,5 +417,6 @@
   month             = {6},
   google_scholar_id = {u-x6o8ySG0sC},
   preview           = {eyetracking.png},
-  html              = {https://dl.acm.org/doi/abs/10.1145/3317958.3318225}
+  html              = {https://dl.acm.org/doi/abs/10.1145/3317958.3318225},
+  abstract          = {In this paper, we describe the design of an interactive visualization tool for the comparison of eye movement data with a special focus on the outliers. In order to make the tool usable and accessible to anyone with a data science background, we provide a web-based solution by using the Dash library based on the Python programming language and the Python library Plotly. Interactive visualization is very well supported by Dash, which makes the visualization tool easy to use. We support multiple ways of comparing user scanpaths like bounding boxes and Jaccard indices to identify similarities. Moreover, we support matrix reordering to clearly separate the outliers in the scanpaths. We further support the data analyst by complementary views such as gaze plots and visual attention maps.}
 }
