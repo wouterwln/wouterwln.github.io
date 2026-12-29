@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-26'
+  last_updated: '2026-12-29'
 papers:
   wCu4lj8AAAAJ:0EnyYjriUFMC:
     citations: 7
@@ -9,12 +9,16 @@ papers:
     citations: 1
     title: Node classification in random trees
     year: '2024'
+  wCu4lj8AAAAJ:4TOpqqG69KYC:
+    citations: 0
+    title: 'The Variational Structure of Active Inference: From Expected Free Energy to Message Passing'
+    year: '2027'
   wCu4lj8AAAAJ:IjCSPb-OGe4C:
     citations: 1
     title: Riemannian Black Box Variational Inference
     year: '2024'
   wCu4lj8AAAAJ:KlAtU1dfN6UC:
-    citations: 1
+    citations: 2
     title: Sophisticated Policies from Epistemic Priors
     year: '2026'
   wCu4lj8AAAAJ:LkGwnXOMwfcC:
@@ -58,7 +62,7 @@ papers:
     title: Parameterizing Markov Networks using Graph Neural Networks for Trackster Pruning at the CERN CMS High-Granularity Calorimeter
     year: '2022'
   wCu4lj8AAAAJ:hqOjcs7Dif8C:
-    citations: 3
+    citations: 4
     title: What Type of Inference is Active Inference?
     year: '2026'
   wCu4lj8AAAAJ:kNdYIx-mwKoC:
